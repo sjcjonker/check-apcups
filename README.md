@@ -54,3 +54,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 GitHub Actions runs tests on Python 3.10–3.13, Ruff correctness checks, Bandit (medium/high), and a tracked-file secrets scan. Licensed under **GPL-3.0-or-later**; see `LICENSE`.
+
+## Upstream references
+
+- [apcaccess / apcupsd NIS reference (Debian manual)](https://manpages.debian.org/trixie/apcupsd/apcaccess.8.en.html)
