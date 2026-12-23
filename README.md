@@ -7,9 +7,9 @@ Read-only Nagios monitoring for an APC UPS exposed through **apcupsd NIS** using
 ## Usage
 
 ```sh
-python3 check_apcups.py --mode status --endpoint 192.0.2.10:3551 --state /var/lib/nagios/ups/state.json
-python3 check_apcups.py --mode host-gate --state /var/lib/nagios/ups/state.json
-python3 check_apcups.py --mode service-gate --state /var/lib/nagios/ups/state.json
+./check_apcups.py --mode status --endpoint 192.0.2.10:3551 --state /var/lib/nagios/ups/state.json
+./check_apcups.py --mode host-gate --state /var/lib/nagios/ups/state.json
+./check_apcups.py --mode service-gate --state /var/lib/nagios/ups/state.json
 ```
 
 `--mode` and `--state` are required; `status` also requires `--endpoint`. The default `--ttl` is 900 seconds and `--grace` is 300 seconds. Both are configurable for the **status** poll (`--ttl 900 --grace 300`). Gate checks read these settings from the shared state file. Each UPS requires its own state path and should be monitored using a single status writer.
@@ -19,15 +19,15 @@ python3 check_apcups.py --mode service-gate --state /var/lib/nagios/ups/state.js
 ```text
 define command {
     command_name    check_apcups_status
-    command_line    /usr/bin/python3 /usr/local/libexec/check_apcups.py --mode status --endpoint 192.0.2.10:3551 --state /var/lib/nagios/ups/state.json
+    command_line    /usr/local/libexec/check_apcups.py --mode status --endpoint 192.0.2.10:3551 --state /var/lib/nagios/ups/state.json
 }
 define command {
     command_name    check_apcups_host_gate
-    command_line    /usr/bin/python3 /usr/local/libexec/check_apcups.py --mode host-gate --state /var/lib/nagios/ups/state.json
+    command_line    /usr/local/libexec/check_apcups.py --mode host-gate --state /var/lib/nagios/ups/state.json
 }
 define command {
     command_name    check_apcups_service_gate
-    command_line    /usr/bin/python3 /usr/local/libexec/check_apcups.py --mode service-gate --state /var/lib/nagios/ups/state.json
+    command_line    /usr/local/libexec/check_apcups.py --mode service-gate --state /var/lib/nagios/ups/state.json
 }
 ```
 
